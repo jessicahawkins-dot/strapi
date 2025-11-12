@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  referralchime:
+    build: .
+    environment:
+      - NODE_ENV=dev
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.rfc.tls=true"
+      - "traefik.http.routers.rfc.rule=Host(`rfc-web.housejet.dev`)"
+      - "traefik.docker.network=internal"
+    volumes:
+      - .:/app
+    networks:
+      internal:
+        ipv4_address: 172.1.1.79
+    extra_hosts:
+      - "redis:172.1.1.20"
+      - "mariadb:172.1.1.25"
+      - "mailhog:172.1.1.15"
+      - "client1.housejet.dev:172.1.1.2"
+      - "client2.housejet.dev:172.1.1.2"
+      - "ppc.housejet.dev:172.1.1.2"
+      - "sales.housejet.dev:172.1.1.2"
+      - "isa.housejet.dev:172.1.1.2"
+      - "manage.housejet.dev:172.1.1.2"
+      - "web.housejet.dev:172.1.1.2"
+
+networks:
+  exposed:
+    external: false
+  internal:
+    external: true
+    name: "core-services_internal"

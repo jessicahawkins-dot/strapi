@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bell/Chime Icon -->
+  <g transform="translate(20, 20)">
+    <!-- Bell body -->
+    <path d="M 40 25 Q 40 10, 25 10 Q 10 10, 10 25 L 10 50 Q 10 65, 25 65 Q 40 65, 40 50 Z"
+          fill="#7C3AED" stroke="#7C3AED" stroke-width="2"/>
+    <!-- Bell clapper -->
+    <circle cx="25" cy="70" r="4" fill="#A78BFA"/>
+    <!-- Sound waves (representing referrals/leads) -->
+    <path d="M 45 30 Q 52 30, 52 35 Q 52 40, 45 40"
+          fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 50 25 Q 60 25, 60 35 Q 60 45, 50 45"
+          fill="none" stroke="#C4B5FD" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- House roof element (real estate) -->
+    <path d="M 15 15 L 25 5 L 35 15"
+          fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Brand Name -->
+  <text x="90" y="52" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#1F2937">
+    Referral
+  </text>
+  <text x="226" y="52" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#7C3AED">
+    Chime
+  </text>
+  <!-- Tagline -->
+  <text x="90" y="75" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280" letter-spacing="1">
+    LEAD GENERATION FOR REAL ESTATE
+  </text>
+  <!-- Decorative accent -->
+  <circle cx="220" cy="48" r="3" fill="#A78BFA" opacity="0.6"/>
+</svg>
+
+
+
+
+
