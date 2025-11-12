@@ -34,7 +34,7 @@
         data-aos-delay="100"
         class="text-5xl leading-tight md:text-6xl md:leading-tight lg:text-7xl lg:leading-tight font-extrabold max-w-4xl text-center mb-6"
       >
-        The CRM That Helps You
+        {{ heroData.heroTitle }}
         <span class="block text-transparent bg-clip-text gradient-text mt-2">
           Close More Deals
         </span>
@@ -252,13 +252,32 @@ import TerritoryModalForm from '../Modal/TerritoryModalForm.vue'
 
 const showModal = ref(false)
 
-// Dashboard data
+const { find } = useStrapi()
+
+const { data: homePageData, pending, error } = useLazyAsyncData(
+  'home-page',
+  () => find('home-page', {
+    populate: {
+      hero: true,
+    }
+  })
+)
+
+// FIXED: Removed .attributes
+const heroData = computed(() => {
+  const hero = homePageData.value?.data?.hero  // Changed from data.attributes.hero
+  
+  return hero || {
+    heroTitle: 'The CRM That Helps You Close More Deals',
+    heroSubtitle: 'No complexity. No busywork. Just a clean, powerful platform...'
+  }
+})
+
 const activeDealCount = computed(() => 23)
 const totalPipelineValue = computed(() => '2.4M')
 
 const playDemo = () => {
   console.log('Playing demo...')
-  // Implement demo video logic
 }
 
 const handleApplication = async (applicationData) => {
@@ -276,6 +295,15 @@ const handleApplication = async (applicationData) => {
   }
 }
 </script>
+
+<style scoped>
+.gradient-text {
+  background: linear-gradient(to right, #87C3DB, #2B7A9F, #164866);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+</style>
 
 <style scoped>
 /* Any additional custom styles if needed */

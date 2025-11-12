@@ -2,7 +2,12 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxt/scripts', '@nuxt/image', '@nuxtjs/tailwindcss', '@nuxtjs/sitemap'],
+  modules: ['@nuxt/scripts', '@nuxt/image', '@nuxtjs/tailwindcss', '@nuxtjs/sitemap', '@nuxtjs/strapi'],
+  strapi: {
+    url: process.env.STRAPI_URL || 'http://localhost:1337',
+    prefix: '/api',
+    version: 'v4',
+  },
   sitemap: {
     exclude: [
       '/Checkout'
@@ -20,7 +25,8 @@ export default defineNuxtConfig({
       loginUrl: '',
       manageUrl: '',
       crmUrl: '',
-      googleMapsApiKey: ''
+      googleMapsApiKey: '',
+      strapiURL: process.env.STRAPI_URL || 'http://localhost:1337'
     }
   },
   vite: {
